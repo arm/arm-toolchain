@@ -9,7 +9,7 @@
     "picolibc": {
       "url": "https://github.com/picolibc/picolibc.git",
       "tagType": "commithash",
-      "tag": "b333b3787ad3cdbdd6a7e32ca623985d4614c05f"
+      "tag": "ee3fa72fab20444ff2aba49afacc655f7f17bc2a"
     },
     "newlib": {
       "url": "https://github.com/RTEMS/sourceware-mirror-newlib-cygwin.git",
