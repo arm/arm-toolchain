@@ -191,10 +191,10 @@ set(FVP_CONFIG_DIR "${CMAKE_CURRENT_SOURCE_DIR}/fvp/config")
 
 # Expected potential libc names, used for options and cache variables.
 set(libc_names picolibc newlib newlib-nano llvmlibc)
-option(LLVM_TOOLCHAIN_ENABLE_LLVMLIBC "Enable building LLVM libc runtime" OFF)
+option(LLVM_TOOLCHAIN_ENABLE_LLVMLIBC "Enable building LLVM libc runtime" ON)
 option(LLVM_TOOLCHAIN_ENABLE_NEWLIB "Enable building newlib runtime" OFF)
 option(LLVM_TOOLCHAIN_ENABLE_NEWLIB_NANO "Enable building newlib-nano runtime" OFF)
-option(LLVM_TOOLCHAIN_ENABLE_PICOLIBC "Enable building picolibc runtime" ON)
+option(LLVM_TOOLCHAIN_ENABLE_PICOLIBC "Enable building picolibc runtime" OFF)
 set(LLVM_TOOLCHAIN_CLANG_RUNTIMES_LIBC
     "" CACHE STRING
     "When building multible libc options, select which libc to install to
