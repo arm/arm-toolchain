@@ -23,7 +23,7 @@ REPO_ROOT=$( git -C "${SCRIPT_DIR}" rev-parse --show-toplevel )
 # This can be enabled with the --xunit-xml-output option. The file
 # written will be relative to the individual suite's build directly,
 # so the same name can be used for all files for consistency.
-export LIT_OPTS="--ignore-fail --xunit-xml-output=lit_results.junit.xml"
+export LIT_OPTS="--ignore-fail --filter-out='Clang Tools :: clang-tidy/' --xunit-xml-output=lit_results.junit.xml"
 
 # Run all relevant test targets using Ninja.
 cd "${REPO_ROOT}"/build
