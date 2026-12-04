@@ -64,7 +64,7 @@ endif()
 set(TARGET_ARCH ${TARGET_ARCH_def} CACHE STRING "Architecture being targetted.")
 set(VARIANT ${VARIANT_def} CACHE STRING "Name for the variant, usually architecture + suffix.")
 set(COMPILE_FLAGS ${COMPILE_FLAGS_def} CACHE STRING "Flags required to build the variant.")
-set(VARIANT_MULTILIB_FLAGS "" CACHE STRING "Flags that select this variant in multilib.yaml.")
+set(LLVM_LIBC_TEST_COMPILE_AND_LINK_OPTIONS "" CACHE STRING "Additional compiler and linker options for LLVM libc tests.")
 set(TEST_EXECUTOR ${TEST_EXECUTOR_def} CACHE STRING "Program used to run tests.")
 set_property(CACHE TEST_EXECUTOR PROPERTY STRINGS fvp qemu)
 set(FVP_MODEL ${FVP_MODEL_def} CACHE STRING "FVP model to use, if FVP is the test executor.")
@@ -210,16 +210,6 @@ elseif(TARGET_ARCH MATCHES "^(arm|armeb)v6" AND NOT TARGET_ARCH MATCHES "^(arm|a
     set(target_supports_lock_free_atomics OFF)
 endif()
 
-# Convert multilib matching flags into additional test selection options.
-# COMPILE_FLAGS already supplies the concrete architecture and extensions.
-# Matching -march options may be synthetic (armvX+nofp), or may override that
-# concrete architecture and discard its extensions (armv8-r).
-function(get_multilib_test_selection_options output_variable multilib_flags)
-    separate_arguments(selection_options NATIVE_COMMAND "${multilib_flags}")
-    list(FILTER selection_options EXCLUDE REGEX "^-march=")
-    set(${output_variable} ${selection_options} PARENT_SCOPE)
-endfunction()
-
 # Prepare LLVM libc test link options before configuring compiler-rt, which
 # also uses them to link its tests. All runtime tests use the semihosting
 # startup object, including libc tests configured with internal startup disabled.
@@ -238,12 +228,8 @@ if(C_LIBRARY STREQUAL llvmlibc)
         list(APPEND llvmlibc_test_compile_options ${llvmlibc_test_sysroot})
         list(APPEND llvmlibc_test_link_options ${llvmlibc_test_sysroot})
     endif()
-    if(VARIANT_MULTILIB_FLAGS)
-        get_multilib_test_selection_options(
-            llvmlibc_test_multilib_flags "${VARIANT_MULTILIB_FLAGS}")
-        list(APPEND llvmlibc_test_compile_options ${llvmlibc_test_multilib_flags})
-        list(APPEND llvmlibc_test_link_options ${llvmlibc_test_multilib_flags})
-    endif()
+    list(APPEND llvmlibc_test_compile_options ${LLVM_LIBC_TEST_COMPILE_AND_LINK_OPTIONS})
+    list(APPEND llvmlibc_test_link_options ${LLVM_LIBC_TEST_COMPILE_AND_LINK_OPTIONS})
     list(JOIN llvmlibc_test_compile_options "," llvmlibc_test_compile_options_default)
     if(NOT target_supports_lock_free_atomics)
         list(APPEND llvmlibc_test_link_options -latomic-fallback)
