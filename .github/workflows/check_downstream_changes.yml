@@ -15,9 +15,7 @@ name: (arm-toolchain) check-downstream-changes
 
 on:
   # Trigger whenever a pull request is opened or changed.
-  # Use pull_request_target since we don't want to checkout the version of
-  # the script in the pull request, which may have been modified.
-  pull_request_target:
+  pull_request:
     types:
       - opened
       - reopened
@@ -34,9 +32,12 @@ jobs:
     if: github.repository == 'arm/arm-toolchain'
 
     steps:
+      # Always checkout the default branch rather than the version in
+      # the pull request, since this may have modified the check.
       - name: Checkout
         uses: actions/checkout@v6
-
+        with:
+          ref: arm-software
       - name: Run Check Script
         run: python3 arm-software/ci/check_downstream_changes.py --repo ${{ github.repository }} --pr ${{ github.event.pull_request.number }}
         env:
