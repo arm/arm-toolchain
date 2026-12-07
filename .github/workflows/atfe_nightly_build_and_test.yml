@@ -125,7 +125,7 @@ jobs:
 
       - name: Upload test results
         uses: actions/upload-artifact@v7
-        if: always()
+        if: matrix.test_script != ''
         with:
           name: test-results-${{ matrix.build_script }}-${{ matrix.target_os }}
           path: build/**/lit_results.junit.xml
