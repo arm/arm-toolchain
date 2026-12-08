@@ -6,16 +6,8 @@
             "COMPILE_FLAGS": "-mfloat-abi=hard -march=armv8.1m.main+mve -mfpu=none -mbranch-protection=pac-ret+bti",
             "ENABLE_EXCEPTIONS": "ON",
             "ENABLE_RTTI": "ON",
-            "TEST_EXECUTOR": "fvp",
-            "FVP_MODEL": "corstone-320",
+            "FVP_TEST_TARGET": "../test-targets/fvp-corstone-320.json",
             "FVP_CONFIG": "cortex-m85 m-pacbti m-nofp mve-int",
-            "BOOT_FLASH_ADDRESS": "0x11000000",
-            "BOOT_FLASH_SIZE": "2M",
-            "FLASH_ADDRESS": "0x60000000",
-            "FLASH_SIZE": "0x1000000",
-            "RAM_ADDRESS": "0x61000000",
-            "RAM_SIZE": "0x1000000",
-            "STACK_SIZE": "4K",
             "LIBRARY_BUILD_TYPE": "release"
         },
         "picolibc": {

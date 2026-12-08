@@ -94,6 +94,7 @@ endforeach()
 find_package(Python3 REQUIRED COMPONENTS Interpreter) # needed by fetch_*.cmake
 
 include(ExternalProject)
+include(${TOOLCHAIN_SOURCE_DIR}/cmake/read_test_target.cmake)
 if(C_LIBRARY STREQUAL picolibc)
     include(${TOOLCHAIN_SOURCE_DIR}/cmake/fetch_picolibc.cmake)
     list(APPEND passthrough_dirs "-DFETCHCONTENT_SOURCE_DIR_PICOLIBC=${FETCHCONTENT_SOURCE_DIR_PICOLIBC}")
@@ -220,7 +221,7 @@ foreach(lib_idx RANGE ${lib_count_dec})
 
             # Read info from the variant specific json.
             file(READ ${variant_json_file} variant_json_str)
-            string(JSON test_executor GET ${variant_json_str} "args" "common" "TEST_EXECUTOR")
+            select_test_target("${variant_json_file}" "${variant_json_str}" test_target_json testing_enabled)
             if(C_LIBRARY MATCHES "^newlib")
                 # Treat newlib variants as newlib for library compatibility.
                 # The JSON config does not contain a separate "newlib-nano" section.
@@ -255,8 +256,7 @@ foreach(lib_idx RANGE ${lib_count_dec})
             )
             # The multilib project can be configured to disable QEMU and/or FVP
             # testing, which will need to override the settings from the json.
-            if((test_executor STREQUAL "qemu" AND NOT ${ENABLE_QEMU_TESTING}) OR (test_executor STREQUAL "fvp" AND NOT ${ENABLE_FVP_TESTING}))
-                list(APPEND additional_cmake_args "-DENABLE_LIBC_TESTS=OFF" "-DENABLE_COMPILER_RT_TESTS=OFF" "-DENABLE_LIBCXX_TESTS=OFF")
+            if(NOT testing_enabled)
                 set(read_ENABLE_LIBC_TESTS "OFF")
                 set(read_ENABLE_COMPILER_RT_TESTS "OFF")
                 set(read_ENABLE_LIBCXX_TESTS "OFF")
@@ -327,6 +327,8 @@ foreach(lib_idx RANGE ${lib_count_dec})
                 -DVARIANT_JSON=${variant_json_file}
                 -DVARIANT_MULTILIB_FLAGS=${variant_multilib_flags}
                 -DC_LIBRARY=${C_LIBRARY}
+                -DENABLE_QEMU_TESTING=${ENABLE_QEMU_TESTING}
+                -DENABLE_FVP_TESTING=${ENABLE_FVP_TESTING}
                 -DCMAKE_INSTALL_PREFIX=<INSTALL_DIR>
                 -DPROJECT_PREFIX=${PROJECT_PREFIX}
                 STEP_TARGETS build install

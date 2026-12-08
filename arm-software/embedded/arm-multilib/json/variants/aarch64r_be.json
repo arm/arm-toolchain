@@ -6,16 +6,8 @@
             "COMPILE_FLAGS": "-march=armv8-r -mbig-endian -mno-unaligned-access -fPIC -ffixed-x18",
             "ENABLE_EXCEPTIONS": "OFF",
             "ENABLE_RTTI": "OFF",
-            "TEST_EXECUTOR": "fvp",
-            "FVP_MODEL": "aem-r",
+            "FVP_TEST_TARGET": "../test-targets/fvp-aem-r.json",
             "FVP_CONFIG": "v8r-aarch64 big-endian",
-            "BOOT_FLASH_ADDRESS": "0x0",
-            "BOOT_FLASH_SIZE": "0x1000",
-            "FLASH_ADDRESS": "0x1000",
-            "FLASH_SIZE": "0xfff000",
-            "RAM_ADDRESS": "0x1000000",
-            "RAM_SIZE": "0x1000000",
-            "STACK_SIZE": "8K",
             "LIBRARY_BUILD_TYPE": "release"
         },
         "picolibc": {

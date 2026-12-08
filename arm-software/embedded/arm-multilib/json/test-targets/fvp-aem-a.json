@@ -1,0 +1,11 @@
+{
+    "TEST_EXECUTOR": "fvp",
+    "FVP_MODEL": "aem-a",
+    "BOOT_FLASH_ADDRESS": "0x80000000",
+    "BOOT_FLASH_SIZE": "0x4000",
+    "FLASH_ADDRESS": "0x80004000",
+    "FLASH_SIZE": "0xffc000",
+    "RAM_ADDRESS": "0x81000000",
+    "RAM_SIZE": "0x1000000",
+    "STACK_SIZE": "128K"
+}
