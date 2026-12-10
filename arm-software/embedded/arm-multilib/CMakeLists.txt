@@ -311,6 +311,14 @@ foreach(lib_idx RANGE ${lib_count_dec})
                 set(runtimes_id ${variant})
             endif()
 
+            # COMPILE_FLAGS supplies the concrete architecture and extensions.
+            # Multilib matching -march options may be synthetic (armvX+nofp),
+            # or override that architecture and discard its extensions.
+            separate_arguments(variant_test_compile_and_link_options NATIVE_COMMAND "${variant_multilib_flags}")
+            list(FILTER variant_test_compile_and_link_options EXCLUDE REGEX "^-march=")
+            # Encode the list for ExternalProject's LIST_SEPARATOR below.
+            list(JOIN variant_test_compile_and_link_options "," variant_test_compile_and_link_options_arg)
+
             ExternalProject_Add(
                 runtimes-${variant}
                 STAMP_DIR ${PROJECT_PREFIX}/runtimes/${runtimes_id}/stamp
@@ -325,7 +333,7 @@ foreach(lib_idx RANGE ${lib_count_dec})
                 ${passthrough_dirs}
                 ${additional_cmake_args}
                 -DVARIANT_JSON=${variant_json_file}
-                -DVARIANT_MULTILIB_FLAGS=${variant_multilib_flags}
+                -DLLVM_LIBC_TEST_COMPILE_AND_LINK_OPTIONS=${variant_test_compile_and_link_options_arg}
                 -DC_LIBRARY=${C_LIBRARY}
                 -DCMAKE_INSTALL_PREFIX=<INSTALL_DIR>
                 -DPROJECT_PREFIX=${PROJECT_PREFIX}
