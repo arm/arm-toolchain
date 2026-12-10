@@ -54,8 +54,8 @@ of the `install` CMake target.
 `newlib-nano` is provided as a separate package, and is meant to be equal
 to using GCC with `--specs=nano.specs`.
 
-In order to use the nano version of newlib, download `ATfE-newlib-nano-overlay`
-package and provide `--config=newlib-nano.cfg` command line option.
+In order to use the nano version of newlib, download the `ATfE-newlib-nano-overlay`
+package and provide the `--config=newlib-nano.cfg` command line option.
 
 In order to build the nano version
 of newlib, where the documentation in this file refers to

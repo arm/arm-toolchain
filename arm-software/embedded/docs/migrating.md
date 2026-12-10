@@ -158,7 +158,7 @@ LLD classifies `.got` as relocation read-only (RELRO).
 
 ### LLVM libc
 
-Refer to [LLVM libc support](llvmlibc.md).
+Refer to [LLVM libc support](llvmlibc.md#llvm-libc-initialization).
 
 ### picolibc
 
@@ -174,7 +174,7 @@ section and referenced by the `__interrupt_vector` symbol.
 
 ### LLVM libc
 
-Refer to [LLVM libc support](llvmlibc.md).
+Refer to [LLVM libc support](llvmlibc.md#io-retargeting).
 
 ### picolibc
 
