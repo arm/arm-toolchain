@@ -1,0 +1,12 @@
+{
+    "TEST_EXECUTOR": "qemu",
+    "QEMU_MACHINE": "virt",
+    "QEMU_CPU": "cortex-a57",
+    "BOOT_FLASH_ADDRESS": "0x40000000",
+    "BOOT_FLASH_SIZE": "0x4000",
+    "FLASH_ADDRESS": "0x40004000",
+    "FLASH_SIZE": "0xffc000",
+    "RAM_ADDRESS": "0x41000000",
+    "RAM_SIZE": "0x1000000",
+    "STACK_SIZE": "128K"
+}

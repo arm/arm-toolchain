@@ -29,10 +29,10 @@ else
     LIT_EXEC_FVP:=lit-exec-fvp.py
 endif
 
-# From https://github.com/arm/arm-toolchain/blob/arm-software/arm-software/embedded/arm-multilib/json/variants/armebv6m_soft_nofp_size.json
+# From https://github.com/arm/arm-toolchain/blob/arm-software/arm-software/embedded/arm-multilib/json/test-targets/fvp-corstone-320.json
 # see BOOT_FLASH_ADDRESS, BOOT_FLASH_SIZE, etc properties.
-# For A-profile example, see https://github.com/arm/arm-toolchain/blob/arm-software/arm-software/embedded/arm-multilib/json/variants/aarch64a_be.json
-# For R-profile example, see https://github.com/arm/arm-toolchain/blob/arm-software/arm-software/embedded/arm-multilib/json/variants/aarch64r_be.json
+# For A-profile example, see https://github.com/arm/arm-toolchain/blob/arm-software/arm-software/embedded/arm-multilib/json/test-targets/fvp-aem-a.json
+# For R-profile example, see https://github.com/arm/arm-toolchain/blob/arm-software/arm-software/embedded/arm-multilib/json/test-targets/fvp-aem-r.json
 CORSTONE_FVP_MEMORY_MAP=\
 	-Wl,--defsym=__boot_flash=0x11000000 \
 	-Wl,--defsym=__boot_flash_size=2M \
