@@ -118,7 +118,8 @@ def main():
     llvmlibc_cxx_corstone_variants = [
         variant
         for variant in llvmlibc_cxx_variants
-        if variant in (
+        if variant
+        in (
             "armebv7m_hard_fpv4_sp_d16_exn_rtti_size",
             "armv8.1m.main_hard_fpdp_nomve_pacret_bti_exn_rtti_size",
         )
