@@ -37,9 +37,12 @@ Armv8-M or later architecture, including the
 |Binutils​|`objdump`, `readelf`, ...|`llvm-objdump`, `llvm-readelf`, ...|
 |Compiler runtime library​|`libgcc​`|`compiler-rt`​|
 |Unwinder​|`libgcc`​|`libunwind`​|
-|C standard library​|`newlib`, `newlib-nano`|`picolibc` (or `newlib`/`newlib-nano` as overlay)|​
+|C standard library​|`newlib`, `newlib-nano`|`llvmlibc` (default\*), `picolibc` (or `newlib`/`newlib-nano` as overlay)|​
 |C++ ABI library​|`libsupc++.a`|`libc++abi`​|​
 |C++ standard library​|`libstdc++​`|`libc++`​|
+
+\* Add `--config=<library name>.cfg` to the compiler command line to select a
+specific C library to use.
 
 ## Toolchain identification
 
@@ -153,6 +156,12 @@ LLD classifies `.got` as relocation read-only (RELRO).
 
 ## Startup code
 
+### LLVM libc
+
+Refer to [LLVM libc support](llvmlibc.md#llvm-libc-initialization).
+
+### picolibc
+
 Refer to [Using Picolibc in Embedded Systems](https://github.com/picolibc/picolibc/blob/main/doc/using.md)
 for the details of how `picolibc` handles initialization.
 
@@ -162,6 +171,12 @@ the application interrupt vector table should be placed into the `init`
 section and referenced by the `__interrupt_vector` symbol.
 
 ## Standard input and output
+
+### LLVM libc
+
+Refer to [LLVM libc support](llvmlibc.md#io-retargeting).
+
+### picolibc
 
 See [Picolibc and Operating Systems](https://github.com/picolibc/picolibc/blob/main/doc/os.md)
 for the details on redirecting `stdin`, `stdout` and `stderr`.
