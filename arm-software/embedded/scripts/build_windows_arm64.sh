@@ -10,12 +10,14 @@
 
 set -e
 
-SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+# Follow symlinks to find the directory containing this script
+SCRIPT_PATH="$(realpath -e -- "${BASH_SOURCE[0]}")"
+SCRIPT_DIR="$(dirname -- "${SCRIPT_PATH}")"
 
-# The runner installer provides LLVM_MINGW_ROOT. Keep the native compiler first
-# on PATH because build.sh also builds tools that run on Linux.
-if [[ -n "${LLVM_MINGW_ROOT:-}" ]]; then
-    export PATH="${PATH}:${LLVM_MINGW_ROOT}/bin"
+# LLVM MinGW also ships clang and clang++. Append its bin directory to keep
+# the native compilers first on PATH.
+if [[ -v LLVM_MINGW_ROOT ]]; then
+    export PATH="${PATH}:${LLVM_MINGW_ROOT:?Expected the LLVM MinGW install directory}/bin"
 fi
 
 # Select Windows Arm64 as the package target on either Linux host architecture.

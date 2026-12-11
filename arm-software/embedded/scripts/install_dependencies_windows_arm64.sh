@@ -9,7 +9,9 @@
 
 set -euo pipefail
 
-SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+# Follow symlinks to find the directory containing this script
+SCRIPT_PATH="$(realpath -e -- "${BASH_SOURCE[0]}")"
+SCRIPT_DIR="$(dirname -- "${SCRIPT_PATH}")"
 
 # Keep this release and both checksums in sync with the ATfE Jenkins builder.
 llvm_mingw_version=20260616
@@ -31,7 +33,8 @@ esac
 "${SCRIPT_DIR}/install_dependencies.sh"
 
 # Install the tools needed to download and unpack LLVM MinGW.
-sudo apt-get install -y --no-install-recommends ca-certificates curl tar xz-utils
+sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    ca-certificates curl tar xz-utils
 
 # Use a fresh install directory so a retry cannot reuse an incomplete toolchain.
 install_dir="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/atfe-llvm-mingw.XXXXXX")"
