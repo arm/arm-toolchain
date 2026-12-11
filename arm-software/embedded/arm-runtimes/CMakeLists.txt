@@ -210,6 +210,10 @@ elseif(TARGET_ARCH MATCHES "^(arm|armeb)v6" AND NOT TARGET_ARCH MATCHES "^(arm|a
     set(target_supports_lock_free_atomics OFF)
 endif()
 
+# Create a single target for all testing. If no testing is enabled, this
+# will simply do nothing.
+add_custom_target(check-all)
+
 # Prepare LLVM libc test link options before configuring compiler-rt, which
 # also uses them to link its tests. All runtime tests use the semihosting
 # startup object, including libc tests configured with internal startup disabled.
@@ -243,10 +247,6 @@ if(C_LIBRARY STREQUAL llvmlibc)
     list(JOIN llvmlibc_test_link_options " " runtime_test_link_flags)
 endif()
 
-# Create a single target for all testing. If no testing is enabled, this
-# will simply do nothing.
-add_custom_target(check-all)
-
 # If any testing is enabled, prepare test executor settings.
 if(ENABLE_LIBC_TESTS OR ENABLE_COMPILER_RT_TESTS OR ENABLE_LIBCXX_TESTS)
     # Flags required to link tests.
@@ -268,7 +268,7 @@ if(ENABLE_LIBC_TESTS OR ENABLE_COMPILER_RT_TESTS OR ENABLE_LIBCXX_TESTS)
         list(APPEND runtime_test_link_options -T picolibcpp.ld)
         list(JOIN runtime_test_link_options " " runtime_test_link_flags)
     elseif(C_LIBRARY STREQUAL llvmlibc)
-        # LLVM libc flags were prepared above because compiler-rt needs them.
+        # LLVM libc link flags are prepared above for compiler-rt as well.
     else()
         message(FATAL_ERROR "Tests can only be enabled using picolibc or llvmlibc.")
     endif()
