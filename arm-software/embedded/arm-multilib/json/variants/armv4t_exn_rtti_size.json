@@ -6,7 +6,7 @@
             "COMPILE_FLAGS": "-march=armv4t -mfpu=none",
             "ENABLE_EXCEPTIONS": "ON",
             "ENABLE_RTTI": "ON",
-            "QEMU_TEST_TARGET": "../test-targets/qemu-none-ti925t.json",
+            "QEMU_TEST_PLATFORM": "../test-platforms/qemu-none-ti925t.json",
             "LIBRARY_BUILD_TYPE": "minsizerelease"
         },
         "picolibc": {

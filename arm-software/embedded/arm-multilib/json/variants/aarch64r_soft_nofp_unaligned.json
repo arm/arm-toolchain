@@ -6,8 +6,8 @@
             "COMPILE_FLAGS": "-march=armv8-r+nofp+nosimd -mabi=aapcs-soft -fPIC -ffixed-x18",
             "ENABLE_EXCEPTIONS": "OFF",
             "ENABLE_RTTI": "OFF",
-            "FVP_TEST_TARGET": "../test-targets/fvp-aem-r.json",
-            "FVP_CONFIG": "v8r-aarch64",
+            "FVP_TEST_PLATFORM": "../test-platforms/fvp-aem-r.json",
+            "FVP_TEST_CONFIG": "v8r-aarch64",
             "LIBRARY_BUILD_TYPE": "release"
         },
         "picolibc": {

@@ -6,9 +6,9 @@
             "COMPILE_FLAGS": "-mfloat-abi=hard -march=armv8m.main -mfpu=fpv5-sp-d16 -mno-unaligned-access",
             "ENABLE_EXCEPTIONS": "OFF",
             "ENABLE_RTTI": "OFF",
-            "QEMU_TEST_TARGET": "../test-targets/qemu-mps2-an505-cortex-m33.json",
-            "FVP_TEST_TARGET": "../test-targets/fvp-corstone-320.json",
-            "FVP_CONFIG": "cortex-m85 m-fp mve-none",
+            "QEMU_TEST_PLATFORM": "../test-platforms/qemu-mps2-an505-cortex-m33.json",
+            "FVP_TEST_PLATFORM": "../test-platforms/fvp-corstone-320.json",
+            "FVP_TEST_CONFIG": "cortex-m85 m-fp mve-none",
             "LIBRARY_BUILD_TYPE": "minsizerelease"
         },
         "picolibc": {

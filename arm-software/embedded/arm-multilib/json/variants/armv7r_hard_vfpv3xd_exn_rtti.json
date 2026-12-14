@@ -6,9 +6,9 @@
             "COMPILE_FLAGS": "-mfloat-abi=hard -march=armv7r -mthumb -mfpu=vfpv3xd -mno-unaligned-access",
             "ENABLE_EXCEPTIONS": "ON",
             "ENABLE_RTTI": "ON",
-            "QEMU_TEST_TARGET": "../test-targets/qemu-none-cortex-r5f.json",
-            "FVP_TEST_TARGET": "../test-targets/fvp-aem-r.json",
-            "FVP_CONFIG": "v8r-aarch32",
+            "QEMU_TEST_PLATFORM": "../test-platforms/qemu-none-cortex-r5f.json",
+            "FVP_TEST_PLATFORM": "../test-platforms/fvp-aem-r.json",
+            "FVP_TEST_CONFIG": "v8r-aarch32",
             "LIBRARY_BUILD_TYPE": "release"
         },
         "picolibc": {

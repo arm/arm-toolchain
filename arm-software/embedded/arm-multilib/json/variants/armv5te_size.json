@@ -6,7 +6,7 @@
             "COMPILE_FLAGS": "-march=armv5te -mfpu=none",
             "ENABLE_EXCEPTIONS": "OFF",
             "ENABLE_RTTI": "OFF",
-            "QEMU_TEST_TARGET": "../test-targets/qemu-none-arm926.json",
+            "QEMU_TEST_PLATFORM": "../test-platforms/qemu-none-arm926.json",
             "LIBRARY_BUILD_TYPE": "minsizerelease"
         },
         "picolibc": {

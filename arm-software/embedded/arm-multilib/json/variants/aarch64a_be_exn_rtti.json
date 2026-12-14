@@ -6,8 +6,8 @@
             "COMPILE_FLAGS": "-march=armv8-a -mbig-endian -mno-unaligned-access -fPIC -ffixed-x18",
             "ENABLE_EXCEPTIONS": "ON",
             "ENABLE_RTTI": "ON",
-            "FVP_TEST_TARGET": "../test-targets/fvp-aem-a.json",
-            "FVP_CONFIG": "v8a-aarch64 big-endian",
+            "FVP_TEST_PLATFORM": "../test-platforms/fvp-aem-a.json",
+            "FVP_TEST_CONFIG": "v8a-aarch64 big-endian",
             "LIBRARY_BUILD_TYPE": "release"
         },
         "picolibc": {

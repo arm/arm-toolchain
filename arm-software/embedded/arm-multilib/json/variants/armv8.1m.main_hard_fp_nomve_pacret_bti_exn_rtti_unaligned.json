@@ -6,8 +6,8 @@
             "COMPILE_FLAGS": "-mfloat-abi=hard -march=armv8.1m.main+nomve -mfpu=fp-armv8-fullfp16-sp-d16 -mbranch-protection=pac-ret+bti",
             "ENABLE_EXCEPTIONS": "ON",
             "ENABLE_RTTI": "ON",
-            "FVP_TEST_TARGET": "../test-targets/fvp-corstone-320.json",
-            "FVP_CONFIG": "cortex-m85 m-pacbti m-fp mve-none",
+            "FVP_TEST_PLATFORM": "../test-platforms/fvp-corstone-320.json",
+            "FVP_TEST_CONFIG": "cortex-m85 m-pacbti m-fp mve-none",
             "LIBRARY_BUILD_TYPE": "release"
         },
         "picolibc": {

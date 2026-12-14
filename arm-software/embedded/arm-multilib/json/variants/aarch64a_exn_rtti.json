@@ -6,9 +6,9 @@
             "COMPILE_FLAGS": "-march=armv8-a -mno-unaligned-access -fPIC -ffixed-x18",
             "ENABLE_EXCEPTIONS": "ON",
             "ENABLE_RTTI": "ON",
-            "QEMU_TEST_TARGET": "../test-targets/qemu-virt-cortex-a57.json",
-            "FVP_TEST_TARGET": "../test-targets/fvp-aem-a.json",
-            "FVP_CONFIG": "v8a-aarch64",
+            "QEMU_TEST_PLATFORM": "../test-platforms/qemu-virt-cortex-a57.json",
+            "FVP_TEST_PLATFORM": "../test-platforms/fvp-aem-a.json",
+            "FVP_TEST_CONFIG": "v8a-aarch64",
             "LIBRARY_BUILD_TYPE": "release"
         },
         "picolibc": {

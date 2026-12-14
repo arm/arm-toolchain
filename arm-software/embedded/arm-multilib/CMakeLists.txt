@@ -94,7 +94,7 @@ endforeach()
 find_package(Python3 REQUIRED COMPONENTS Interpreter) # needed by fetch_*.cmake
 
 include(ExternalProject)
-include(${TOOLCHAIN_SOURCE_DIR}/cmake/read_test_target.cmake)
+include(${TOOLCHAIN_SOURCE_DIR}/cmake/read_test_platform.cmake)
 if(C_LIBRARY STREQUAL picolibc)
     include(${TOOLCHAIN_SOURCE_DIR}/cmake/fetch_picolibc.cmake)
     list(APPEND passthrough_dirs "-DFETCHCONTENT_SOURCE_DIR_PICOLIBC=${FETCHCONTENT_SOURCE_DIR_PICOLIBC}")
@@ -221,7 +221,7 @@ foreach(lib_idx RANGE ${lib_count_dec})
 
             # Read info from the variant specific json.
             file(READ ${variant_json_file} variant_json_str)
-            select_test_target("${variant_json_file}" "${variant_json_str}" test_target_json testing_enabled)
+            select_test_platform("${variant_json_file}" "${variant_json_str}" test_platform_json testing_enabled)
             if(C_LIBRARY MATCHES "^newlib")
                 # Treat newlib variants as newlib for library compatibility.
                 # The JSON config does not contain a separate "newlib-nano" section.
