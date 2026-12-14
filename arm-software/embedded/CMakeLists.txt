@@ -542,7 +542,7 @@ if(LLVM_TOOLCHAIN_CROSS_BUILD_MINGW)
         set(processor_name "x86_64")
         set(LLVM_TOOLCHAIN_MINGW_CMAKE_SYSTEM_PROCESSOR "x86_64")
     elseif(LLVM_TOOLCHAIN_MINGW_TARGET_TRIPLE MATCHES "^aarch64-")
-        set(processor_name "AArch64")
+        set(processor_name "Arm64")
         set(LLVM_TOOLCHAIN_MINGW_CMAKE_SYSTEM_PROCESSOR "aarch64")
     else()
         message(FATAL_ERROR
