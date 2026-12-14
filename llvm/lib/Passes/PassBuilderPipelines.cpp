@@ -2155,9 +2155,10 @@ PassBuilder::buildLTODefaultPipeline(OptimizationLevel Level,
 //  #409
   if (LTOExtraLoopUnroll) {
     LoopPassManager OmaxLPM;
-    OmaxLPM.addPass(LoopFullUnrollPass(static_cast<int>(Level),
-                                       /*OnlyWhenForced=*/!PTO.LoopUnrolling,
-                                       *PTO.ForgetAllSCEVInLoopUnroll));
+    OmaxLPM.addPass(LoopFullUnrollPass(
+        LoopFullUnrollOptions(static_cast<int>(Level),
+                              /* OnlyWhenForced= */ !PTO.LoopUnrolling,
+                              *PTO.ForgetAllSCEVInLoopUnroll)));
     FPM.addPass(
         createFunctionToLoopPassAdaptor(std::move(OmaxLPM),
                                         /*UseMemorySSA=*/false));
