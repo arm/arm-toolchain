@@ -1064,6 +1064,20 @@ def main():
             project="llvmlibc",
             description="The shared math tests fail on the StaticRounding subtest for expf and exp2f when attempting to use non-nearest rounding, as this is not supported",
         ),
+        XFail(
+            name="inclusive_scan_bop_uop",
+            testnames=[
+                "std/numerics/numeric.ops/transform.inclusive.scan/pstl.transform_inclusive_scan_bop_uop_init.pass.cpp",
+            ],
+            result=NewResult.EXCLUDE,
+            libc="picolibc",
+            project="libcxx",
+            variants=[
+                "armebv7a_hard_vfpv3_d16",
+                "armebv7a_soft_vfpv3_d16",
+            ],
+            description="Test times out only on these two variants.",
+        ),
     ]
 
     tests_to_xfail = []
