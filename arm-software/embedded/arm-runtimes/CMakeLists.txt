@@ -83,13 +83,38 @@ if(VARIANT_JSON)
     endforeach()
 endif()
 
-# Keep runner-specific overrides in the cache. Only the selected map supplies
-# the unprefixed variables consumed by the linker-script generators.
-foreach(executor QEMU FVP)
-    foreach(field IN LISTS test_memory_fields)
-        set(${executor}_${field} "${${executor}_${field}_def}" CACHE STRING "${executor} test target ${field}")
-    endforeach()
-endforeach()
+# The target JSON supplies defaults; explicit cache values override them.
+set(QEMU_BOOT_FLASH_ADDRESS "${QEMU_BOOT_FLASH_ADDRESS_def}" CACHE STRING
+    "Start address of the boot flash region for QEMU test executables.")
+set(QEMU_BOOT_FLASH_SIZE "${QEMU_BOOT_FLASH_SIZE_def}" CACHE STRING
+    "Size of the boot flash region for QEMU test executables, in bytes or with a K/M suffix.")
+set(QEMU_FLASH_ADDRESS "${QEMU_FLASH_ADDRESS_def}" CACHE STRING
+    "Start address of the flash region for QEMU test executables.")
+set(QEMU_FLASH_SIZE "${QEMU_FLASH_SIZE_def}" CACHE STRING
+    "Size of the flash region for QEMU test executables, in bytes or with a K/M suffix.")
+set(QEMU_RAM_ADDRESS "${QEMU_RAM_ADDRESS_def}" CACHE STRING
+    "Start address of the RAM region for QEMU test executables.")
+set(QEMU_RAM_SIZE "${QEMU_RAM_SIZE_def}" CACHE STRING
+    "Size of the RAM region for QEMU test executables, in bytes or with a K/M suffix.")
+set(QEMU_STACK_SIZE "${QEMU_STACK_SIZE_def}" CACHE STRING
+    "Stack space reserved for QEMU test executables, in bytes or with a K/M suffix.")
+
+set(FVP_BOOT_FLASH_ADDRESS "${FVP_BOOT_FLASH_ADDRESS_def}" CACHE STRING
+    "Start address of the boot flash region for FVP test executables.")
+set(FVP_BOOT_FLASH_SIZE "${FVP_BOOT_FLASH_SIZE_def}" CACHE STRING
+    "Size of the boot flash region for FVP test executables, in bytes or with a K/M suffix.")
+set(FVP_FLASH_ADDRESS "${FVP_FLASH_ADDRESS_def}" CACHE STRING
+    "Start address of the flash region for FVP test executables.")
+set(FVP_FLASH_SIZE "${FVP_FLASH_SIZE_def}" CACHE STRING
+    "Size of the flash region for FVP test executables, in bytes or with a K/M suffix.")
+set(FVP_RAM_ADDRESS "${FVP_RAM_ADDRESS_def}" CACHE STRING
+    "Start address of the RAM region for FVP test executables.")
+set(FVP_RAM_SIZE "${FVP_RAM_SIZE_def}" CACHE STRING
+    "Size of the RAM region for FVP test executables, in bytes or with a K/M suffix.")
+set(FVP_STACK_SIZE "${FVP_STACK_SIZE_def}" CACHE STRING
+    "Stack space reserved for FVP test executables, in bytes or with a K/M suffix.")
+
+# Only the selected map supplies the linker-script generators' inputs.
 if(VARIANT_JSON)
     string(TOUPPER "${TEST_EXECUTOR}" selected_executor)
     foreach(field IN LISTS test_memory_fields)
