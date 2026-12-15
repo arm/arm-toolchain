@@ -30,34 +30,101 @@ set(LLVM_LIBC_SUBARCHIVE_ENTRYPOINTS_def "")
 set(LLVM_LIBC_ENTRYPOINT_CONFIG_PATH_def "")
 
 set(VARIANT_JSON "" CACHE STRING "JSON file to load args from.")
+option(ENABLE_QEMU_TESTING "Enable tests that use QEMU." ON)
+option(ENABLE_FVP_TESTING "Enable tests that use FVPs." OFF)
+set(test_memory_fields
+    BOOT_FLASH_ADDRESS BOOT_FLASH_SIZE FLASH_ADDRESS FLASH_SIZE
+    RAM_ADDRESS RAM_SIZE STACK_SIZE)
 if(VARIANT_JSON)
-    file(READ ${VARIANT_JSON} variant_json_read)
-    # Load arguments common to all libraries.
-    string(JSON json_args GET ${variant_json_read} "args" "common")
-    string(JSON json_args_len LENGTH ${json_args})
-    math(EXPR json_args_len_dec "${json_args_len} - 1")
-    foreach(json_idx RANGE ${json_args_len_dec})
-        string(JSON json_param MEMBER ${json_args} ${json_idx})
-        string(JSON json_val GET ${json_args} ${json_param})
-        string(JSON json_val_type TYPE ${json_args} ${json_param})
-        set(${json_param}_def ${json_val})
+    include(${TOOLCHAIN_SOURCE_DIR}/cmake/read_test_platform.cmake)
+    file(READ "${VARIANT_JSON}" variant_json_read)
+    select_test_platform("${VARIANT_JSON}" "${variant_json_read}" test_platform_json testing_enabled)
+    string(JSON TEST_EXECUTOR GET "${test_platform_json}" TEST_EXECUTOR)
+    # Load defaults for both runners so their cached memory maps stay separate.
+    foreach(executor QEMU FVP)
+        string(JSON reference ERROR_VARIABLE missing GET "${variant_json_read}" args common "${executor}_TEST_PLATFORM")
+        if(missing)
+            continue()
+        endif()
+        string(TOLOWER "${executor}" executor_lower)
+        if(executor_lower STREQUAL TEST_EXECUTOR)
+            set(platform_json "${test_platform_json}")
+        else()
+            read_test_platform("${VARIANT_JSON}" "${variant_json_read}" "${executor_lower}" platform_json)
+        endif()
+        string(JSON platform_len LENGTH "${platform_json}")
+        math(EXPR platform_len_dec "${platform_len} - 1")
+        foreach(json_idx RANGE ${platform_len_dec})
+            string(JSON json_param MEMBER "${platform_json}" ${json_idx})
+            string(JSON json_val GET "${platform_json}" "${json_param}")
+            if(json_param IN_LIST test_memory_fields)
+                set(${executor}_${json_param}_def "${json_val}")
+            elseif(NOT json_param STREQUAL "TEST_EXECUTOR")
+                set(${json_param}_def "${json_val}")
+            endif()
+        endforeach()
     endforeach()
-    # Load arguments specific to the chosen library, overwriting any existing values.
     if(C_LIBRARY MATCHES "^newlib")
-        # Treat newlib variants as newlib for library compatibility
-        string(JSON json_args GET ${variant_json_read} "args" "newlib")
+        # The JSON config shares one section for newlib and newlib-nano.
+        set(json_c_library newlib)
     else()
-        string(JSON json_args GET ${variant_json_read} "args" ${C_LIBRARY})
+        set(json_c_library ${C_LIBRARY})
     endif()
-    string(JSON json_args_len LENGTH ${json_args})
-    math(EXPR json_args_len_dec "${json_args_len} - 1")
-    foreach(json_idx RANGE ${json_args_len_dec})
-        string(JSON json_param MEMBER ${json_args} ${json_idx})
-        string(JSON json_val GET ${json_args} ${json_param})
-        string(JSON json_val_type TYPE ${json_args} ${json_param})
-        set(${json_param}_def ${json_val})
+    # Load common defaults first, then library-specific overrides.
+    foreach(json_section common ${json_c_library})
+        string(JSON json_args GET "${variant_json_read}" args "${json_section}")
+        string(JSON json_args_len LENGTH "${json_args}")
+        math(EXPR json_args_len_dec "${json_args_len} - 1")
+        foreach(json_idx RANGE ${json_args_len_dec})
+            string(JSON json_param MEMBER "${json_args}" ${json_idx})
+            string(JSON json_val GET "${json_args}" "${json_param}")
+            set(${json_param}_def "${json_val}")
+        endforeach()
     endforeach()
 endif()
+
+# The target JSON supplies defaults; explicit cache values override them.
+set(QEMU_BOOT_FLASH_ADDRESS "${QEMU_BOOT_FLASH_ADDRESS_def}" CACHE STRING
+    "Start address of the boot flash region for QEMU test executables.")
+set(QEMU_BOOT_FLASH_SIZE "${QEMU_BOOT_FLASH_SIZE_def}" CACHE STRING
+    "Size of the boot flash region for QEMU test executables, in bytes or with a K/M suffix.")
+set(QEMU_FLASH_ADDRESS "${QEMU_FLASH_ADDRESS_def}" CACHE STRING
+    "Start address of the flash region for QEMU test executables.")
+set(QEMU_FLASH_SIZE "${QEMU_FLASH_SIZE_def}" CACHE STRING
+    "Size of the flash region for QEMU test executables, in bytes or with a K/M suffix.")
+set(QEMU_RAM_ADDRESS "${QEMU_RAM_ADDRESS_def}" CACHE STRING
+    "Start address of the RAM region for QEMU test executables.")
+set(QEMU_RAM_SIZE "${QEMU_RAM_SIZE_def}" CACHE STRING
+    "Size of the RAM region for QEMU test executables, in bytes or with a K/M suffix.")
+set(QEMU_STACK_SIZE "${QEMU_STACK_SIZE_def}" CACHE STRING
+    "Stack space reserved for QEMU test executables, in bytes or with a K/M suffix.")
+
+set(FVP_BOOT_FLASH_ADDRESS "${FVP_BOOT_FLASH_ADDRESS_def}" CACHE STRING
+    "Start address of the boot flash region for FVP test executables.")
+set(FVP_BOOT_FLASH_SIZE "${FVP_BOOT_FLASH_SIZE_def}" CACHE STRING
+    "Size of the boot flash region for FVP test executables, in bytes or with a K/M suffix.")
+set(FVP_FLASH_ADDRESS "${FVP_FLASH_ADDRESS_def}" CACHE STRING
+    "Start address of the flash region for FVP test executables.")
+set(FVP_FLASH_SIZE "${FVP_FLASH_SIZE_def}" CACHE STRING
+    "Size of the flash region for FVP test executables, in bytes or with a K/M suffix.")
+set(FVP_RAM_ADDRESS "${FVP_RAM_ADDRESS_def}" CACHE STRING
+    "Start address of the RAM region for FVP test executables.")
+set(FVP_RAM_SIZE "${FVP_RAM_SIZE_def}" CACHE STRING
+    "Size of the RAM region for FVP test executables, in bytes or with a K/M suffix.")
+set(FVP_STACK_SIZE "${FVP_STACK_SIZE_def}" CACHE STRING
+    "Stack space reserved for FVP test executables, in bytes or with a K/M suffix.")
+
+# Only the selected map supplies the linker-script generators' inputs.
+if(VARIANT_JSON)
+    string(TOUPPER "${TEST_EXECUTOR}" selected_executor)
+    foreach(field IN LISTS test_memory_fields)
+        set(${field} "${${selected_executor}_${field}}")
+    endforeach()
+endif()
+set(QEMU_MACHINE "${QEMU_MACHINE_def}" CACHE STRING "Machine for QEMU to emulate.")
+set(QEMU_CPU "${QEMU_CPU_def}" CACHE STRING "CPU for QEMU to emulate.")
+set(QEMU_PARAMS "${QEMU_PARAMS_def}" CACHE STRING "Additional parameters to pass to QEMU.")
+set(FVP_MODEL "${FVP_MODEL_def}" CACHE STRING "FVP model used for tests.")
 
 # Default values will be populated by the json above.
 # Any user specified options will override the default.
@@ -65,10 +132,7 @@ set(TARGET_ARCH ${TARGET_ARCH_def} CACHE STRING "Architecture being targetted.")
 set(VARIANT ${VARIANT_def} CACHE STRING "Name for the variant, usually architecture + suffix.")
 set(COMPILE_FLAGS ${COMPILE_FLAGS_def} CACHE STRING "Flags required to build the variant.")
 set(LLVM_LIBC_TEST_COMPILE_AND_LINK_OPTIONS "" CACHE STRING "Additional compiler and linker options for LLVM libc tests.")
-set(TEST_EXECUTOR ${TEST_EXECUTOR_def} CACHE STRING "Program used to run tests.")
-set_property(CACHE TEST_EXECUTOR PROPERTY STRINGS fvp qemu)
-set(FVP_MODEL ${FVP_MODEL_def} CACHE STRING "FVP model to use, if FVP is the test executor.")
-set(FVP_CONFIG ${FVP_CONFIG_def} CACHE STRING "FVP config to use, if FVP is the test executor.")
+set(FVP_TEST_CONFIG ${FVP_TEST_CONFIG_def} CACHE STRING "FVP config to use, if FVP is the test executor.")
 set(
     FVP_INSTALL_DIR
     "" CACHE STRING
@@ -77,18 +141,6 @@ set(
     fvp/get_fvps.sh"
 )
 set(FVP_CONFIG_DIR "${TOOLCHAIN_SOURCE_DIR}/fvp/config" CACHE STRING "The directory in which the FVP models are installed.")
-
-set(QEMU_MACHINE ${QEMU_MACHINE_def} CACHE STRING "Machine for QEMU to emulate.")
-set(QEMU_CPU ${QEMU_CPU_def} CACHE STRING "CPU for QEMU to emulate.")
-set(QEMU_PARAMS ${QEMU_PARAMS_def} CACHE STRING "Any additional parameters to pass to QEMU.")
-
-set(BOOT_FLASH_ADDRESS ${BOOT_FLASH_ADDRESS_def} CACHE STRING "")
-set(BOOT_FLASH_SIZE ${BOOT_FLASH_SIZE_def} CACHE STRING "")
-set(FLASH_ADDRESS ${FLASH_ADDRESS_def} CACHE STRING "")
-set(FLASH_SIZE ${FLASH_SIZE_def} CACHE STRING "")
-set(RAM_ADDRESS ${RAM_ADDRESS_def} CACHE STRING "")
-set(RAM_SIZE ${RAM_SIZE_def} CACHE STRING "")
-set(STACK_SIZE ${STACK_SIZE_def} CACHE STRING "")
 
 set(ENABLE_EXCEPTIONS ${ENABLE_EXCEPTIONS_def} CACHE BOOL "Enable C++ exceptions.")
 set(ENABLE_RTTI ${ENABLE_RTTI_def} CACHE BOOL "Enable C++ exceptions.")
@@ -105,6 +157,11 @@ set(ENABLE_CXX_LIBS ${ENABLE_CXX_LIBS_def} CACHE BOOL "Build CXX libs")
 set(ENABLE_LIBC_TESTS ${ENABLE_LIBC_TESTS_def} CACHE BOOL "Enable libc tests (picolibc, newlib, newlib-nano or llvm-libc).")
 set(ENABLE_COMPILER_RT_TESTS ${ENABLE_COMPILER_RT_TESTS_def} CACHE BOOL "Enable compiler-rt tests.")
 set(ENABLE_LIBCXX_TESTS ${ENABLE_LIBCXX_TESTS_def} CACHE BOOL "Enable libcxx tests.")
+if(VARIANT_JSON AND NOT testing_enabled)
+    set(ENABLE_LIBC_TESTS OFF)
+    set(ENABLE_COMPILER_RT_TESTS OFF)
+    set(ENABLE_LIBCXX_TESTS OFF)
+endif()
 set(LLVM_LIBC_ENABLE_MINOR_VARIANT ${LLVM_LIBC_ENABLE_MINOR_VARIANT_def} CACHE BOOL "Install only the llvm-libc minor variant payload for this variant.")
 set(LLVM_LIBC_SUBARCHIVE_NAME ${LLVM_LIBC_SUBARCHIVE_NAME_def} CACHE STRING "llvm-libc subarchive to install when LLVM_LIBC_ENABLE_MINOR_VARIANT is enabled.")
 set(LLVM_LIBC_SUBARCHIVE_ENTRYPOINTS ${LLVM_LIBC_SUBARCHIVE_ENTRYPOINTS_def} CACHE STRING "Semicolon-separated routine names for the llvm-libc minor variant, or '*' for all configured routines.")
@@ -313,7 +370,7 @@ if(ENABLE_LIBC_TESTS OR ENABLE_COMPILER_RT_TESTS OR ENABLE_LIBCXX_TESTS)
             --fvp-config-dir ${FVP_CONFIG_DIR}
             --fvp-model ${FVP_MODEL}
         )
-        string(REPLACE " " ";" fvp_config_list ${FVP_CONFIG})
+        string(REPLACE " " ";" fvp_config_list ${FVP_TEST_CONFIG})
         foreach(cfg ${fvp_config_list})
             set(
                 test_executor_params
