@@ -1078,6 +1078,15 @@ def main():
             ],
             description="Test times out only on these two variants.",
         ),
+        XFail(
+            name="kasan sample error",
+            testnames=[
+                "cpp-baremetal-semihosting-kasan.test",
+            ],
+            result=NewResult.XFAILED,
+            project="packagetest",
+            description="Sample errors with no address sanitizer runtime for target",
+        ),
     ]
 
     tests_to_xfail = []

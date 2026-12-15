@@ -53,13 +53,25 @@ else()
   list(APPEND LLVM_TOOLCHAIN_PACKAGE_TEST_DIRS ${CMAKE_CURRENT_BINARY_DIR})
 endif()
 
+set(packagetest_lit_xfails_path "${CMAKE_CURRENT_BINARY_DIR}/packagetest_lit_xfails.txt")
+
 add_lit_testsuite(check-package-llvm-toolchain
   "Running Arm Toolchain for Embedded package tests"
   ${LLVM_TOOLCHAIN_PACKAGE_TEST_DIRS}
   DEPENDS ${LLVM_TOOLCHAIN_PACKAGE_TEST_DEPS}
-  ARGS -j 1
+  ARGS "-j 1 @${packagetest_lit_xfails_path}"
 )
 
 add_lit_testsuites(package-llvm-toolchain ${CMAKE_CURRENT_SOURCE_DIR}
   DEPENDS ${LLVM_TOOLCHAIN_PACKAGE_TEST_DEPS}
 )
+
+# Update the xfail/xfail-not list before running the tests.
+add_custom_target(
+    package-xfail-lit-args
+    COMMAND ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/../arm-runtimes/test-support/xfails.py
+        --project packagetest
+        --output-args ${packagetest_lit_xfails_path}
+)
+add_dependencies(check-package-llvm-toolchain package-xfail-lit-args)
