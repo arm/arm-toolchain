@@ -731,6 +731,17 @@ def main():
             description="The __config_site definition of _LIBCPP_VERBOSE_ABORT provided through CMake does not allow customization.",
         ),
         XFail(
+            name="libcxx LLDB debugging tests",
+            testnames=[
+                "std/utilities/debugging/breakpoint__lldb.sh.cpp",
+                "std/utilities/debugging/breakpoint_if_debugging__lldb.sh.cpp",
+                "std/utilities/debugging/is_debugger_present__lldb.sh.cpp",
+            ],
+            result=NewResult.EXCLUDE,
+            project="libcxx",
+            description="These tests pass the host LLDB executable to the embedded executor as the target image, which can cause a 900-second timeout.",
+        ),
+        XFail(
             name="llvmlibc tm visibility in Clang modules",
             testnames=[
                 "extensions/clang/clang_modules_include.gen.py/",
