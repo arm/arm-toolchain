@@ -1192,6 +1192,7 @@ if(LLVM_TOOLCHAIN_CROSS_BUILD_MINGW)
         INSTALL_DIR mingw-llvm/install
         DEPENDS clang-tblgen llvm-config llvm-tblgen
         CMAKE_ARGS
+        -DARM_TOOLCHAIN_ID:STRING=${ARM_TOOLCHAIN_ID}
         -DBUG_REPORT_URL=${BUG_REPORT_URL}
         -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}
         -DCMAKE_CROSSCOMPILING=ON
