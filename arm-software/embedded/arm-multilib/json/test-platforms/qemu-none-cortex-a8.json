@@ -9,5 +9,5 @@
     "FLASH_SIZE": "0x1000000",
     "RAM_ADDRESS": "0x21000000",
     "RAM_SIZE": "0x1000000",
-    "STACK_SIZE": "4K"
+    "STACK_SIZE": "128K"
 }
