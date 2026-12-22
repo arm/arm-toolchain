@@ -49,6 +49,12 @@ jobs:
             target_os: Windows-2022-x86_64
             runner: ToolchainGroup_LargeRunner_Windows-x64
 
+          - build_script: build_windows_arm64.sh
+            test_script: ''
+            install_script: install_dependencies_windows_arm64.sh
+            target_os: Windows-Arm64
+            runner: ah-ubuntu_22_04-c7g_8x-100
+
           - build_script: build.sh
             test_script: test_package_only.sh
             install_script: install_dependencies_macos.sh
