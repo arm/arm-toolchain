@@ -1240,21 +1240,6 @@ def main():
             description="The mathvec cosf and logf SIMD results exceed the test's ULP tolerance, and logf special-value checks fail on big-endian AArch64 variants",
         ),
         XFail(
-            name="variadic primitive type arguments",
-            testnames=[
-                "src/__support/libc.test.src.__support.arg_list_test.__build__",
-            ],
-            result=NewResult.XFAILED,
-            project="llvmlibc",
-            variants=[
-                "aarch64a_be",
-                "aarch64a_be_exn_rtti",
-                "aarch64r_be",
-                "aarch64r_be_exn_rtti",
-            ],
-            description="TestPrimitiveTypes fails on big aarch64a endian.",
-        ),
-        XFail(
             name="Unsupported rounding mode in shared math tests",
             testnames=[
                 "shared/libc.test.shared.shared_math_test.__NO_MISC_MATH_BASIC_OPS_OPT.__NO_ROUND_OPT.__build__",
